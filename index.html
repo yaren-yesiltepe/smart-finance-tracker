@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Finance Tracker | Portfolio Project</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Smart Finance Tracker</h1>
+
+        <form id="financeForm">
+            <input type="text" id="itemName" placeholder="Transaction Name (e.g. Salary, Grocery)" required>
+            <input type="number" id="itemAmount" placeholder="Amount ($)" required>
+            <select id="itemType">
+                <option value="income">Income (+)</option>
+                <option value="expense">Expense (-)</option>
+            </select>
+            <select id="itemCategory">
+                <option value="food">Food & Dining</option>
+                <option value="rent">Rent & Bills</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="other">Other</option>
+            </select>
+            <button type="submit" id="addBtn">Add Transaction</button>
+        </form>
+
+        <button type="button" id="resetButton">Reset All Data</button>
+
+        <div class="chart-container">
+            <canvas id="expenseChart"></canvas>
+        </div>
+
+        <div id="monthPrediction"></div>
+
+        <div class="history-container">
+            <h3>Transaction History</h3>
+            <ul id="transactionList"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

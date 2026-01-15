@@ -1,0 +1,102 @@
+:root {
+    --primary-green: #27ae60;
+    --dark-green: #1e8449;
+    --error-red: #e74c3c;
+    --bg-color: #f8f9fa;
+    --white: #ffffff;
+    --text-main: #2d3436;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-main);
+}
+
+.container {
+    background: var(--white);
+    max-width: 600px;
+    width: 100%;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+h1 { text-align: center; color: var(--dark-green); margin-bottom: 25px; }
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+input, select {
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus { border-color: var(--primary-green); }
+
+button#addBtn {
+    grid-column: span 2;
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button#resetButton {
+    width: 100%;
+    background: none;
+    color: var(--error-red);
+    border: 1px solid var(--error-red);
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.chart-container { margin: 30px 0; height: 300px; }
+
+.history-container { margin-top: 30px; }
+
+#transactionList { list-style: none; padding: 0; }
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #fdfdfd;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border-left: 5px solid #ccc;
+}
+
+.transaction-item.income { border-left-color: var(--primary-green); }
+.transaction-item.expense { border-left-color: var(--error-red); }
+
+.delete-btn {
+    background: var(--error-red);
+    color: white;
+    border: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    form { grid-template-columns: 1fr; }
+    button#addBtn { grid-column: span 1; }
+}
